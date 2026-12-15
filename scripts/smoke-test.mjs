@@ -26,15 +26,28 @@ function mustContain(rel, needle) {
   if (!html.includes(needle)) throw new Error(`dist/${rel} does not contain "${needle}"`);
 }
 
+// Both locales: core routes and locale-identifying content.
 const routes = [
-  ['index.html', 'Your stack should just work'],
-  ['services/index.html', 'Services'],
-  ['services/index.html', 'platform support'],
-  ['services/index.html', 'Entra ID'],
-  ['projects/index.html', 'Projects'],
-  ['about/index.html', 'About'],
-  ['contact/index.html', 'Contact'],
-  ['404.html', '404'],
+  // language chooser at the root
+  ['index.html', 'Português (Brasil)'],
+  // EN
+  ['en/index.html', 'Your stack should just work'],
+  ['en/services/index.html', 'Entra ID'],
+  ['en/services/index.html', 'Five9'],
+  ['en/services/index.html', 'chatbot'],
+  ['en/projects/index.html', 'FII Watchlist'],
+  ['en/projects/fii-watchlist/index.html', 'fii.shelltech.cloud'],
+  ['en/about/index.html', 'Rocky Mountaineer'],
+  ['en/contact/index.html', 'jobs@shelltech.cloud'],
+  ['404.html', 'infrastructure'],
+  // PT-BR
+  ['pt-br/index.html', 'Sua operação simplesmente funciona'],
+  ['pt-br/services/index.html', 'Five9'],
+  ['pt-br/services/index.html', 'Chatbots'],
+  ['pt-br/projects/index.html', 'Watchlist de FIIs'],
+  ['pt-br/projects/fii-watchlist/index.html', 'fii.shelltech.cloud'],
+  ['pt-br/about/index.html', 'Shelltech é a prática'],
+  ['pt-br/contact/index.html', 'jobs@shelltech.cloud'],
 ];
 
 for (const [route, needle] of routes) {
@@ -59,16 +72,33 @@ check('web manifest is valid JSON', () => {
   JSON.parse(readFileSync(join(dist, 'site.webmanifest'), 'utf8'));
 });
 
-check('sitemap references sitemap-index in robots', () => {
+check('robots.txt references the sitemap', () => {
   const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
   if (!robots.includes('sitemap-index.xml')) throw new Error('robots.txt lacks sitemap reference');
 });
 
 check('homepage carries social meta', () => {
-  const html = readFileSync(join(dist, 'index.html'), 'utf8');
+  const html = readFileSync(join(dist, 'en/index.html'), 'utf8');
   for (const needle of ['og:image', 'twitter:card', 'canonical']) {
     if (!html.includes(needle)) throw new Error(`missing ${needle}`);
   }
+});
+
+check('EN page declares lang and hreflang alternates to PT-BR', () => {
+  const html = readFileSync(join(dist, 'en/index.html'), 'utf8');
+  if (!html.includes('<html lang="en">')) throw new Error('lang attribute wrong');
+  if (!html.includes('hreflang="pt-br"')) throw new Error('pt-br alternate missing');
+});
+
+check('PT-BR page declares lang and hreflang alternates to EN', () => {
+  const html = readFileSync(join(dist, 'pt-br/index.html'), 'utf8');
+  if (!html.includes('<html lang="pt-br">')) throw new Error('lang attribute wrong');
+  if (!html.includes('hreflang="en"')) throw new Error('en alternate missing');
+});
+
+check('sitemap lists both locales', () => {
+  const xml = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
+  if (!xml.includes('/en/') || !xml.includes('/pt-br/')) throw new Error('sitemap missing a locale');
 });
 
 if (failures.length) {

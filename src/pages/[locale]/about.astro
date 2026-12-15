@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, t, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const s = t(locale);
+
+const meta = {
+  en: {
+    title: 'About — Shelltech',
+    description:
+      'Shelltech is the practice of Maycon Menezes — IT professional with over a decade in cloud and hosted services.',
+  },
+  'pt-br': {
+    title: 'Sobre — Shelltech',
+    description:
+      'A Shelltech é a prática de Maycon Menezes — profissional de TI com mais de uma década em serviços em nuvem e hospedados.',
+  },
+}[locale];
+
+const copy = {
+  en: {
+    lead: 'Shelltech is the practice of Maycon Menezes — an IT professional who has spent over a decade keeping cloud and hosted services running for organizations in Canada, Chile and Brazil. Today that work is done directly for a small number of clients at a time, as contract engagements.',
+    howTitle: 'How I work',
+    howItems: [
+      'Senior work without middle layers — you talk to the engineer doing the work.',
+      'Everything is documented and handed over; no lock-in, no black boxes.',
+      'Automation-first: if a task repeats, it becomes code.',
+      'Honest scopes: I will tell you when the cheaper option is good enough.',
+    ],
+    expTitle: 'Experience',
+    expItems: [
+      '<strong>IT Consultant — Launchpad Technologies</strong> (Santiago, Chile, 2025–2026): enterprise application improvements from business needs, cloud application onboarding, Intune and PowerShell automation, vendor and CRM integration planning.',
+      '<strong>Cloud Application Support Analyst — The Armstrong Collective</strong> (Vancouver, Canada, 2024): advanced support for critical applications, incident resolution, performance monitoring and application optimization.',
+      '<strong>IT Support Analyst — Rocky Mountaineer</strong> (Vancouver, Canada, 2022–2023): primary contact for internal user issues, case management, trend analysis and process improvement.',
+      '<strong>Network Technician — AMSI Networks</strong> (Rio de Janeiro, Brazil, 2014–2019): MSP network support — VPN, VLAN, DMZ, QoS, TCP/IP, DNS, NAT, packet analysis — plus UTM firewall, IDPS and VPN delivery for new clients.',
+    ],
+    eduTitle: 'Education',
+    eduItems: [
+      'Southern Alberta Institute of Technology (SAIT) — IT & Software Development',
+      'Universidade Estadual da Zona Oeste (UEZO) — Computer Science',
+    ],
+    eduNote: '',
+  },
+  'pt-br': {
+    lead: 'A Shelltech é a prática de Maycon Menezes — profissional de TI com mais de uma década mantendo serviços em nuvem e hospedados em operação para organizações no Canadá, Chile e Brasil. Hoje esse trabalho é feito diretamente para poucos clientes por vez, em contratos.',
+    howTitle: 'Como trabalho',
+    howItems: [
+      'Trabalho sênior sem intermediários — você fala com o engenheiro que executa.',
+      'Tudo é documentado e entregue; sem lock-in, sem caixas-pretas.',
+      'Automação em primeiro lugar: se a tarefa se repete, ela vira código.',
+      'Escopos honestos: eu digo quando a opção mais barata é suficiente.',
+    ],
+    expTitle: 'Experiência',
+    expItems: [
+      '<strong>Consultor de TI — Launchpad Technologies</strong> (Santiago, Chile, 2025–2026): melhorias em aplicações corporativas a partir de necessidades do negócio, onboarding de aplicações em nuvem, automação com Intune e PowerShell, planejamento de integração com fornecedores e CRM.',
+      '<strong>Analista de Suporte a Aplicações em Nuvem — The Armstrong Collective</strong> (Vancouver, Canadá, 2024): suporte avançado a aplicações críticas, resolução de incidentes, monitoramento de performance e otimização de aplicações.',
+      '<strong>Analista de Suporte de TI — Rocky Mountaineer</strong> (Vancouver, Canadá, 2022–2023): ponto de contato principal para questões internas dos usuários, gestão de casos, análise de tendências e melhoria de processos.',
+      '<strong>Técnico de Redes — AMSI Networks</strong> (Rio de Janeiro, Brasil, 2014–2019): suporte MSP de redes — VPN, VLAN, DMZ, QoS, TCP/IP, DNS, NAT, análise de pacotes — além de entrega de firewall UTM, IDPS e VPN para novos clientes.',
+    ],
+    eduTitle: 'Formação',
+    eduItems: [
+      'Southern Alberta Institute of Technology (SAIT) — TI & Desenvolvimento de Software',
+      'Universidade Estadual da Zona Oeste (UEZO) — Ciência da Computação',
+    ],
+    eduNote: '<!-- TODO(dono): adicionar certificações aqui, se desejar exibi-las. -->',
+  },
+}[locale];
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <section class="container-page section max-w-3xl">
+    <h1 class="text-4xl font-bold tracking-tight text-ink">{s.aboutTitle}</h1>
+
+    <div class="prose prose-slate mt-8 max-w-none">
+      <p class="lead text-lg text-muted">{copy.lead}</p>
+
+      <h2>{copy.howTitle}</h2>
+      <ul>
+        {copy.howItems.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h2>{copy.expTitle}</h2>
+      <ul>
+        {copy.expItems.map((item) => <li set:html={item} />)}
+      </ul>
+
+      <h2>{copy.eduTitle}</h2>
+      <ul>
+        {copy.eduItems.map((item) => <li>{item}</li>)}
+      </ul>
+
+      {copy.eduNote && <Fragment set:html={copy.eduNote} />}
+    </div>
+  </section>
+</BaseLayout>

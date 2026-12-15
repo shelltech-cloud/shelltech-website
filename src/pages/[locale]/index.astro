@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { locales, t, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const s = t(locale);
+const collection = locale === 'pt-br' ? 'services-pt-br' : 'services-en';
+const projectCollection = locale === 'pt-br' ? 'projects-pt-br' : 'projects-en';
+
+const meta = {
+  en: {
+    title: 'Shelltech — Cloud & Infrastructure Engineering',
+    description:
+      'Shelltech — cloud and hosted services support, integration and automation for teams that need their stack to just work.',
+  },
+  'pt-br': {
+    title: 'Shelltech — Engenharia de Nuvem & Infraestrutura',
+    description:
+      'Shelltech — suporte, integração e automação para serviços em nuvem e hospedados, para equipes que precisam que a operação simplesmente funcione.',
+  },
+}[locale];
+
+const services = (await getCollection(collection as 'services-en')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const projects = (await getCollection(projectCollection as 'projects-en'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => (b.data.year ?? '').localeCompare(a.data.year ?? ''));
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-brand-50/60 to-white">
+    <div class="container-page py-24 md:py-32">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-700">{s.heroEyebrow}</p>
+      <h1 class="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl">
+        {s.heroHeadline}
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{s.heroBody}</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a
+          href={`/${locale}/contact/`}
+          class="rounded-lg bg-brand-700 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-800"
+          >{s.heroCtaPrimary}</a
+        >
+        <a
+          href={`/${locale}/services/`}
+          class="rounded-lg border border-slate-300 px-6 py-3 text-base font-semibold text-slate-700 transition-colors hover:border-brand-400 hover:text-brand-700"
+          >{s.heroCtaSecondary}</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section container-page">
+    <h2 class="text-3xl font-bold tracking-tight text-ink">{s.servicesTitle}</h2>
+    <p class="mt-3 max-w-2xl text-muted">{s.servicesIntro}</p>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {services.map((service) => <ServiceCard title={service.data.title} summary={service.data.summary} />)}
+    </div>
+    <p class="mt-8">
+      <a href={`/${locale}/services/`} class="font-semibold text-brand-700 hover:text-brand-800">
+        {s.servicesLink}</a
+      >
+    </p>
+  </section>
+
+  <!-- Featured projects -->
+  {
+    projects.length > 0 && (
+      <section class="section container-page">
+        <h2 class="text-3xl font-bold tracking-tight text-ink">{s.projectsTitle}</h2>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              summary={project.data.summary}
+              slug={project.id}
+              tech={project.data.tech}
+              year={project.data.year}
+            />
+          ))}
+        </div>
+        <p class="mt-8">
+          <a href={`/${locale}/projects/`} class="font-semibold text-brand-700 hover:text-brand-800">
+            {s.projectsLink}</a
+          >
+        </p>
+      </section>
+    )
+  }
+
+  <!-- CTA band -->
+  <section class="bg-brand-900">
+    <div class="container-page flex flex-col items-start gap-6 py-16 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="text-2xl font-bold text-white md:text-3xl">{s.ctaTitle}</h2>
+        <p class="mt-2 max-w-xl text-brand-100">{s.ctaBody}</p>
+      </div>
+      <a
+        href={`/${locale}/contact/`}
+        class="rounded-lg bg-white px-6 py-3 text-base font-semibold text-brand-900 transition-colors hover:bg-brand-50"
+        >{s.ctaButton}</a
+      >
+    </div>
+  </section>
+</BaseLayout>

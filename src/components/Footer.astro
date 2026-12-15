@@ -1,4 +1,8 @@
 ---
+import { localeFromPathname, t } from '../i18n/ui';
+
+const locale = localeFromPathname(Astro.url.pathname);
+const s = t(locale);
 const year = new Date().getFullYear();
 ---
 
@@ -11,24 +15,21 @@ const year = new Date().getFullYear();
         </svg>
         Shelltech
       </p>
-      <p class="mt-3 max-w-xs text-sm text-muted">
-        Cloud & hosted services support, integration and automation. Contract work for teams
-        that run serious workloads.
-      </p>
+      <p class="mt-3 max-w-xs text-sm text-muted">{s.footerTagline}</p>
     </div>
 
     <nav aria-label="Footer">
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Site</h2>
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{s.footerSite}</h2>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a href="/services/" class="text-muted hover:text-brand-700">Services</a></li>
-        <li><a href="/projects/" class="text-muted hover:text-brand-700">Projects</a></li>
-        <li><a href="/about/" class="text-muted hover:text-brand-700">About</a></li>
-        <li><a href="/contact/" class="text-muted hover:text-brand-700">Contact</a></li>
+        <li><a href={`/${locale}/services/`} class="text-muted hover:text-brand-700">{s.navServices}</a></li>
+        <li><a href={`/${locale}/projects/`} class="text-muted hover:text-brand-700">{s.navProjects}</a></li>
+        <li><a href={`/${locale}/about/`} class="text-muted hover:text-brand-700">{s.navAbout}</a></li>
+        <li><a href={`/${locale}/contact/`} class="text-muted hover:text-brand-700">{s.navContact}</a></li>
       </ul>
     </nav>
 
     <div>
-      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Get in touch</h2>
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{s.footerContact}</h2>
       <ul class="mt-3 space-y-2 text-sm">
         <li>
           <a href="mailto:jobs@shelltech.cloud" class="text-muted hover:text-brand-700">jobs@shelltech.cloud</a>
@@ -43,7 +44,7 @@ const year = new Date().getFullYear();
 
   <div class="border-t border-slate-200 py-5">
     <p class="container-page text-center text-xs text-slate-500">
-      © {year} Shelltech. Built with Astro & Tailwind CSS.
+      © {year} Shelltech. {s.footerBuilt}
     </p>
   </div>
 </footer>

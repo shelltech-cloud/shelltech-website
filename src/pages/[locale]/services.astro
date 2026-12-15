@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { locales, t, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const s = t(locale);
+const collection = locale === 'pt-br' ? 'services-pt-br' : 'services-en';
+
+const meta = {
+  en: {
+    title: 'Services — Shelltech',
+    description:
+      'Contract services: cloud and platform support, identity and SaaS administration, integration and automation, ITSM, Five9 contact centers and customer chatbots.',
+  },
+  'pt-br': {
+    title: 'Serviços — Shelltech',
+    description:
+      'Serviços por contrato: suporte a plataformas em nuvem, administração de identidade e SaaS, integração e automação, ITSM, contact center Five9 e chatbots para clientes.',
+  },
+}[locale];
+
+const services = (await getCollection(collection as 'services-en')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const renderedServices = await Promise.all(
+  services.map(async (service) => {
+    const { Content } = await render(service);
+    return { service, Content };
+  })
+);
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <section class="container-page section">
+    <h1 class="text-4xl font-bold tracking-tight text-ink">{s.servicesTitle}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      {
+        locale === 'pt-br'
+          ? 'Um engenheiro sênior, de ponta a ponta — da revisão de arquitetura à implementação prática. Os contratos são escopados, com valor fechado ou tempo determinado, e sempre deixam sua equipe dona de sistemas funcionais e documentados.'
+          : 'One senior engineer, end to end — from architecture review to hands-on implementation. Engagements are scoped, fixed or time-boxed, and always leave your team owning working systems and documentation.'
+      }
+    </p>
+
+    <div class="mt-14 space-y-16">
+      {
+        renderedServices.map(({ service, Content }, i) => (
+          <article class="grid gap-6 md:grid-cols-[1fr_2fr]">
+            <div>
+              <p class="font-mono text-sm text-brand-600">0{i + 1}</p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink">{service.data.title}</h2>
+              <p class="mt-3 text-muted">{service.data.summary}</p>
+            </div>
+            <div class="prose prose-slate max-w-none border-t-2 border-slate-100 pt-6 md:border-t-0 md:pt-0">
+              <Content />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

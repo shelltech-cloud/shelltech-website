@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, t, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const s = t(locale);
+
+const meta = {
+  en: {
+    title: 'Contact — Shelltech',
+    description: 'Get in touch about cloud, infrastructure, identity, automation or service desk contract work.',
+    intro:
+      "Tell me what you're working on — or what's broken. A short description of the problem, the systems involved and your timeline is enough to start.",
+    emailLabel: 'Email',
+    replyTime: 'Typical reply time: within one business day.',
+    elsewhere: 'Elsewhere',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+  },
+  'pt-br': {
+    title: 'Contato — Shelltech',
+    description: 'Entre em contato sobre contratos de nuvem, infraestrutura, identidade, automação ou service desk.',
+    intro:
+      'Conte no que você está trabalhando — ou o que está quebrado. Uma breve descrição do problema, dos sistemas envolvidos e do seu prazo já é suficiente para começar.',
+    emailLabel: 'E-mail',
+    replyTime: 'Tempo de resposta típico: dentro de um dia útil.',
+    elsewhere: 'Outros canais',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+  },
+}[locale];
+---
+
+<BaseLayout title={meta.title} description={meta.description}>
+  <section class="container-page section max-w-3xl">
+    <h1 class="text-4xl font-bold tracking-tight text-ink">{s.contactTitle}</h1>
+    <p class="mt-4 text-lg text-muted">{meta.intro}</p>
+
+    <div class="mt-10 rounded-2xl border border-slate-200 p-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">{meta.emailLabel}</p>
+      <a
+        href="mailto:jobs@shelltech.cloud"
+        class="mt-2 inline-block text-2xl font-bold text-ink hover:text-brand-700"
+        >jobs@shelltech.cloud</a
+      >
+      <p class="mt-4 text-sm text-muted">{meta.replyTime}</p>
+    </div>
+
+    <div class="mt-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">{meta.elsewhere}</p>
+      <ul class="mt-3 space-y-2">
+        <li>
+          <a href="https://github.com/shelltech-cloud" class="font-semibold text-brand-700 hover:text-brand-800"
+            >{meta.github} →</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/maycon-hudson/"
+            class="font-semibold text-brand-700 hover:text-brand-800">{meta.linkedin} →</a
+          >
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

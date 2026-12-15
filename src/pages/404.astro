@@ -1,21 +1,59 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/ui';
+
+// Single 404 page (Astro supports one); copy for both languages is present and
+// the script reveals the one matching the visitor's locale.
+const en = t('en');
+const pt = t('pt-br');
 ---
 
-<BaseLayout title="Page not found" noindex>
+<BaseLayout title={en.notFoundTitle} noindex>
   <section class="container-page section flex flex-col items-start">
     <p class="font-mono text-6xl font-bold text-brand-600">404</p>
-    <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink">This page moved or never existed.</h1>
-    <p class="mt-4 max-w-xl text-muted">
-      The link is broken, but the infrastructure isn't. Try the homepage or the services overview.
-    </p>
-    <div class="mt-8 flex gap-4">
-      <a href="/" class="rounded-lg bg-brand-700 px-5 py-2.5 font-semibold text-white hover:bg-brand-800"
-        >Homepage</a
-      >
-      <a href="/services/" class="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 hover:border-brand-400 hover:text-brand-700"
-        >Services</a
-      >
+
+    <div data-locale="en">
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink">{en.notFoundHeading}</h1>
+      <p class="mt-4 max-w-xl text-muted">{en.notFoundBody}</p>
+      <div class="mt-8 flex gap-4">
+        <a href="/en/" class="rounded-lg bg-brand-700 px-5 py-2.5 font-semibold text-white hover:bg-brand-800"
+          >{en.notFoundHome}</a
+        >
+        <a
+          href="/en/services/"
+          class="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 hover:border-brand-400 hover:text-brand-700"
+          >{en.notFoundServices}</a
+        >
+      </div>
+    </div>
+
+    <div data-locale="pt-br" class="hidden">
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink">{pt.notFoundHeading}</h1>
+      <p class="mt-4 max-w-xl text-muted">{pt.notFoundBody}</p>
+      <div class="mt-8 flex gap-4">
+        <a href="/pt-br/" class="rounded-lg bg-brand-700 px-5 py-2.5 font-semibold text-white hover:bg-brand-800"
+          >{pt.notFoundHome}</a
+        >
+        <a
+          href="/pt-br/services/"
+          class="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 hover:border-brand-400 hover:text-brand-700"
+          >{pt.notFoundServices}</a
+        >
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    try {
+      var stored = localStorage.getItem('shelltech-locale');
+      var lang = stored || navigator.language || 'en';
+      var isPt = lang.toLowerCase().indexOf('pt') === 0;
+      var show = document.querySelector('[data-locale="' + (isPt ? 'pt-br' : 'en') + '"]');
+      var hide = document.querySelector('[data-locale="' + (isPt ? 'en' : 'pt-br') + '"]');
+      if (show) show.classList.remove('hidden');
+      if (hide) hide.classList.add('hidden');
+    } catch (e) {}
+  })();
+</script>

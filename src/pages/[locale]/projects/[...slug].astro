@@ -1,18 +1,28 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { locales, type Locale } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: { project },
-  }));
+  const paths = [];
+  for (const locale of locales) {
+    const collection = locale === 'pt-br' ? 'projects-pt-br' : 'projects-en';
+    const projects = await getCollection(collection as 'projects-en');
+    for (const project of projects) {
+      paths.push({ params: { locale, slug: project.id }, props: { project, locale } });
+    }
+  }
+  return paths;
 }
 
-const { project } = Astro.props;
+const { project, locale } = Astro.props as { project: Awaited<ReturnType<typeof getCollection<'projects-en'>>>[number]; locale: Locale };
 const { Content } = await render(project);
 const { title, summary, tech, year, role, links, status } = project.data;
+
+const meta = {
+  en: { wipNotice: 'This entry is a placeholder that is still being written up.', repo: 'Repository', demo: 'Live site' },
+  'pt-br': { wipNotice: 'Este registro é um placeholder que ainda está sendo redigido.', repo: 'Repositório', demo: 'Ver online' },
+}[locale];
 ---
 
 <!-- Entries still in progress stay out of search results until they are ready. -->
@@ -38,7 +48,7 @@ const { title, summary, tech, year, role, links, status } = project.data;
     {
       status === 'wip' && (
         <p class="mt-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          This entry is a placeholder that is still being written up.
+          {meta.wipNotice}
         </p>
       )
     }
@@ -51,10 +61,10 @@ const { title, summary, tech, year, role, links, status } = project.data;
       (links?.repo || links?.demo) && (
         <div class="mt-12 flex flex-wrap gap-4 border-t border-slate-200 pt-8">
           {links.repo && (
-            <a href={links.repo} class="font-semibold text-brand-700 hover:text-brand-800">Repository →</a>
+            <a href={links.repo} class="font-semibold text-brand-700 hover:text-brand-800">{meta.repo} →</a>
           )}
           {links.demo && (
-            <a href={links.demo} class="font-semibold text-brand-700 hover:text-brand-800">Live site →</a>
+            <a href={links.demo} class="font-semibold text-brand-700 hover:text-brand-800">{meta.demo} →</a>
           )}
         </div>
       )
