@@ -26,3 +26,6 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Smoke test build output
+        run: pnpm smoke
