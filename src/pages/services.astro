@@ -33,7 +33,7 @@ const renderedServices = await Promise.all(
               <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink">{service.data.title}</h2>
               <p class="mt-3 text-muted">{service.data.summary}</p>
             </div>
-            <div class="border-t-2 border-slate-100 pt-6 md:border-t-0 md:pt-0">
+            <div class="prose prose-slate max-w-none border-t-2 border-slate-100 pt-6 md:border-t-0 md:pt-0">
               <Content />
             </div>
           </article>
