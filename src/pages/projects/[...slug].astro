@@ -15,7 +15,8 @@ const { Content } = await render(project);
 const { title, summary, tech, year, role, links, status } = project.data;
 ---
 
-<BaseLayout title={title} description={summary}>
+<!-- Entries still in progress stay out of search results until they are ready. -->
+<BaseLayout title={title} description={summary} noindex={status === 'wip'}>
   <article class="container-page section max-w-3xl">
     <p class="text-sm font-semibold uppercase tracking-widest text-brand-700">
       {role ?? 'Project'}
