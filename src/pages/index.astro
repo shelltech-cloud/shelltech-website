@@ -21,9 +21,9 @@ const projects = (await getCollection('projects'))
         Your stack should just work.
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        I design, build and fix the cloud infrastructure small teams depend on —
-        migrations, Terraform, CI/CD, observability. Contract work, senior output,
-        no agency overhead.
+        I keep the cloud and hosted services small teams depend on running — support,
+        integration and automation, done by the person you actually talk to. Contract work,
+        senior output, no agency overhead.
       </p>
       <div class="mt-10 flex flex-wrap gap-4">
         <a
@@ -44,8 +44,8 @@ const projects = (await getCollection('projects'))
   <section class="section container-page">
     <h2 class="text-3xl font-bold tracking-tight text-ink">Services</h2>
     <p class="mt-3 max-w-2xl text-muted">
-      Deep, hands-on engineering across the cloud and infrastructure stack — scoped to what your
-      team actually needs.
+      Deep, hands-on support across the cloud, identity and service-desk stack — scoped to
+      what your team actually needs.
     </p>
     <div class="mt-10 grid gap-6 sm:grid-cols-2">
       {services.map((service) => <ServiceCard title={service.data.title} summary={service.data.summary} />)}

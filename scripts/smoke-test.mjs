@@ -29,7 +29,8 @@ function mustContain(rel, needle) {
 const routes = [
   ['index.html', 'Your stack should just work'],
   ['services/index.html', 'Services'],
-  ['services/index.html', 'Cloud architecture'],
+  ['services/index.html', 'platform support'],
+  ['services/index.html', 'Entra ID'],
   ['projects/index.html', 'Projects'],
   ['about/index.html', 'About'],
   ['contact/index.html', 'Contact'],
