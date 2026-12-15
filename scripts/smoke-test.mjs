@@ -60,6 +60,7 @@ for (const asset of [
   'sitemap-index.xml',
   'favicon.svg',
   'og-image.png',
+  'og-image-pt-br.png',
   'icon-192.png',
   'icon-512.png',
   'apple-touch-icon.png',

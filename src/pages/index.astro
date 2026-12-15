@@ -30,12 +30,13 @@ import { t } from '../i18n/ui';
     try {
       var stored = localStorage.getItem('shelltech-locale');
       var lang = stored || navigator.language || 'en';
-      var target = lang.toLowerCase().indexOf('pt') === 0 ? '/pt-br/' : '/en/';
-      if (location.pathname === '/' || location.pathname === '/index.html') {
-        location.replace(target);
-      }
+      var target = lang.toLowerCase().indexOf('pt') === 0 ? 'pt-br/' : 'en/';
+      // This script only ever loads on the language-gate page itself, so the
+      // redirect is unconditional — no pathname check (the project-path
+      // deployment is /shelltech-website/, not /).
+      location.replace(target);
     } catch (e) {
-      /* private mode or blocked storage: stay on the chooser */
+      /* blocked storage: stay on the chooser */
     }
   })();
 </script>
