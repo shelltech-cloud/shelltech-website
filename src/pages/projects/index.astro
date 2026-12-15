@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.status !== 'wip')
+  .sort((a, b) => (b.data.year ?? '').localeCompare(a.data.year ?? ''));
+---
+
+<BaseLayout title="Projects" description="Selected cloud and infrastructure projects: architecture, automation and reliability work.">
+  <section class="container-page section">
+    <h1 class="text-4xl font-bold tracking-tight text-ink">Projects</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      Case studies from contract engagements — what the problem was, what I built, and what
+      changed as a result.
+    </p>
+
+    {
+      projects.length > 0 ? (
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              summary={project.data.summary}
+              slug={project.id}
+              tech={project.data.tech}
+              year={project.data.year}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="mt-12 rounded-2xl border border-dashed border-slate-300 p-10 text-center text-muted">
+          No published case studies yet — the first ones are in the works.
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

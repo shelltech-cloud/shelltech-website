@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <section class="container-page section flex flex-col items-start">
+    <p class="font-mono text-6xl font-bold text-brand-600">404</p>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink">This page moved or never existed.</h1>
+    <p class="mt-4 max-w-xl text-muted">
+      The link is broken, but the infrastructure isn't. Try the homepage or the services overview.
+    </p>
+    <div class="mt-8 flex gap-4">
+      <a href="/" class="rounded-lg bg-brand-700 px-5 py-2.5 font-semibold text-white hover:bg-brand-800"
+        >Homepage</a
+      >
+      <a href="/services/" class="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 hover:border-brand-400 hover:text-brand-700"
+        >Services</a
+      >
+    </div>
+  </section>
+</BaseLayout>
