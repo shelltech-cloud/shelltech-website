@@ -12,6 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "smoke": "node scripts/smoke-test.mjs",
+    "deploy": "wrangler deploy",
+    "preview:worker": "wrangler preview",
     "astro": "astro"
   },
   "dependencies": {
@@ -22,6 +24,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@tailwindcss/typography": "^0.5.20"
+    "@tailwindcss/typography": "^0.5.20",
+    "wrangler": "^4.173.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["wrangler"]
   }
 }
