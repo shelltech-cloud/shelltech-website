@@ -1,0 +1,9 @@
+# pnpm 12 reads project settings here (not from the package.json "pnpm" field).
+# allowBuilds approves dependency build scripts — required because Cloudflare's
+# CI installs run with CI=true, where strictDepBuilds (default true) fails the
+# install on any unreviewed postinstall script. esbuild and workerd are needed
+# by the Astro/wrangler toolchain; wrangler itself ships an install script.
+allowBuilds:
+  esbuild: true
+  workerd: true
+  wrangler: true
