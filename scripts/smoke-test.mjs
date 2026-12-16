@@ -37,7 +37,7 @@ const routes = [
   ['en/services/index.html', 'chatbot'],
   ['en/projects/index.html', 'FII Watchlist'],
   ['en/projects/fii-watchlist/index.html', 'fii.shelltech.cloud'],
-  ['en/about/index.html', 'Rocky Mountaineer'],
+  ['en/about/index.html', 'What Shelltech covers'],
   ['en/contact/index.html', 'jobs@shelltech.cloud'],
   ['404.html', 'infrastructure'],
   // PT-BR
@@ -46,7 +46,7 @@ const routes = [
   ['pt-br/services/index.html', 'Chatbots'],
   ['pt-br/projects/index.html', 'Watchlist de FIIs'],
   ['pt-br/projects/fii-watchlist/index.html', 'fii.shelltech.cloud'],
-  ['pt-br/about/index.html', 'Shelltech é a prática'],
+  ['pt-br/about/index.html', 'O que a Shelltech cobre'],
   ['pt-br/contact/index.html', 'jobs@shelltech.cloud'],
 ];
 
