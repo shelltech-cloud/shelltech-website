@@ -13,18 +13,18 @@ const meta = {
   en: {
     title: 'About — Shelltech',
     description:
-      'Shelltech is the practice of Maycon Menezes — IT professional with over a decade in cloud and hosted services.',
+      'Shelltech is a one-person cloud and hosted-services company led by Maycon Menezes — how we work and what we cover.',
   },
   'pt-br': {
     title: 'Sobre — Shelltech',
     description:
-      'A Shelltech é a prática de Maycon Menezes — profissional de TI com mais de uma década em serviços em nuvem e hospedados.',
+      'A Shelltech é uma empresa de serviços em nuvem e hospedados conduzida por Maycon Menezes — como trabalhamos e o que cobrimos.',
   },
 }[locale];
 
 const copy = {
   en: {
-    lead: 'Shelltech is the practice of Maycon Menezes — an IT professional who has spent over a decade keeping cloud and hosted services running for organizations in Canada, Chile and Brazil. Today that work is done directly for a small number of clients at a time, as contract engagements.',
+    lead: 'Shelltech is a one-person cloud and hosted-services company, led by Maycon Menezes. Small by design: the person who scopes your project is the person who delivers it — no account managers, no handoffs to juniors.',
     howTitle: 'How I work',
     howItems: [
       'Senior work without middle layers — you talk to the engineer doing the work.',
@@ -32,22 +32,23 @@ const copy = {
       'Automation-first: if a task repeats, it becomes code.',
       'Honest scopes: I will tell you when the cheaper option is good enough.',
     ],
-    expTitle: 'Experience',
-    expItems: [
-      '<strong>IT Consultant — Launchpad Technologies</strong> (Santiago, Chile, 2025–2026): enterprise application improvements from business needs, cloud application onboarding, Intune and PowerShell automation, vendor and CRM integration planning.',
-      '<strong>Cloud Application Support Analyst — The Armstrong Collective</strong> (Vancouver, Canada, 2024): advanced support for critical applications, incident resolution, performance monitoring and application optimization.',
-      '<strong>IT Support Analyst — Rocky Mountaineer</strong> (Vancouver, Canada, 2022–2023): primary contact for internal user issues, case management, trend analysis and process improvement.',
-      '<strong>Network Technician — AMSI Networks</strong> (Rio de Janeiro, Brazil, 2014–2019): MSP network support — VPN, VLAN, DMZ, QoS, TCP/IP, DNS, NAT, packet analysis — plus UTM firewall, IDPS and VPN delivery for new clients.',
+    coverTitle: 'What Shelltech covers',
+    coverIntro:
+      'More than a decade of work across several IT fields, from managed services and networking to cloud platforms and automation:',
+    coverItems: [
+      '<strong>Cloud platforms</strong> — hands-on across Oracle Cloud (OCI), Azure, AWS and Google Cloud, plus Linux server administration',
+      '<strong>Identity & SaaS</strong> — Microsoft 365, Entra ID, Intune, SSO federation and access governance',
+      '<strong>Networking & security</strong> — VPN, VLAN, firewalls and UTM delivery, from MSP practice to cloud network design',
+      '<strong>Service desk & contact center</strong> — ITSM platforms, Five9 build and administration, telephony',
+      '<strong>Automation & integration</strong> — Python, PowerShell and Bash scripting, n8n workflows, REST API integration',
     ],
-    eduTitle: 'Education',
-    eduItems: [
-      'Southern Alberta Institute of Technology (SAIT) — IT & Software Development',
-      'Universidade Estadual da Zona Oeste (UEZO) — Computer Science',
-    ],
-    eduNote: '',
+    historyNote:
+      'For the detailed work history and certifications, see ',
+    historyLink: 'LinkedIn',
+    historyLinkHref: 'https://www.linkedin.com/in/maycon-hudson/',
   },
   'pt-br': {
-    lead: 'A Shelltech é a prática de Maycon Menezes — profissional de TI com mais de uma década mantendo serviços em nuvem e hospedados em operação para organizações no Canadá, Chile e Brasil. Hoje esse trabalho é feito diretamente para poucos clientes por vez, em contratos.',
+    lead: 'A Shelltech é uma empresa de serviços em nuvem e hospedados conduzida por Maycon Menezes. Pequena por design: quem dimensiona seu projeto é quem entrega — sem gerentes de conta, sem repasse para júniors.',
     howTitle: 'Como trabalho',
     howItems: [
       'Trabalho sênior sem intermediários — você fala com o engenheiro que executa.',
@@ -55,19 +56,19 @@ const copy = {
       'Automação em primeiro lugar: se a tarefa se repete, ela vira código.',
       'Escopos honestos: eu digo quando a opção mais barata é suficiente.',
     ],
-    expTitle: 'Experiência',
-    expItems: [
-      '<strong>Consultor de TI — Launchpad Technologies</strong> (Santiago, Chile, 2025–2026): melhorias em aplicações corporativas a partir de necessidades do negócio, onboarding de aplicações em nuvem, automação com Intune e PowerShell, planejamento de integração com fornecedores e CRM.',
-      '<strong>Analista de Suporte a Aplicações em Nuvem — The Armstrong Collective</strong> (Vancouver, Canadá, 2024): suporte avançado a aplicações críticas, resolução de incidentes, monitoramento de performance e otimização de aplicações.',
-      '<strong>Analista de Suporte de TI — Rocky Mountaineer</strong> (Vancouver, Canadá, 2022–2023): ponto de contato principal para questões internas dos usuários, gestão de casos, análise de tendências e melhoria de processos.',
-      '<strong>Técnico de Redes — AMSI Networks</strong> (Rio de Janeiro, Brasil, 2014–2019): suporte MSP de redes — VPN, VLAN, DMZ, QoS, TCP/IP, DNS, NAT, análise de pacotes — além de entrega de firewall UTM, IDPS e VPN para novos clientes.',
+    coverTitle: 'O que a Shelltech cobre',
+    coverIntro:
+      'Mais de uma década de trabalho em várias áreas de TI, de serviços gerenciados e redes a plataformas em nuvem e automação:',
+    coverItems: [
+      '<strong>Plataformas em nuvem</strong> — prática em Oracle Cloud (OCI), Azure, AWS e Google Cloud, além de administração de servidores Linux',
+      '<strong>Identidade e SaaS</strong> — Microsoft 365, Entra ID, Intune, federação de SSO e governança de acesso',
+      '<strong>Redes e segurança</strong> — VPN, VLAN, firewalls e entrega de UTM, da prática de MSP ao desenho de redes em nuvem',
+      '<strong>Service desk e contact center</strong> — plataformas ITSM, construção e administração de Five9, telefonia',
+      '<strong>Automação e integração</strong> — scripts em Python, PowerShell e Bash, fluxos em n8n, integração via APIs REST',
     ],
-    eduTitle: 'Formação',
-    eduItems: [
-      'Southern Alberta Institute of Technology (SAIT) — TI & Desenvolvimento de Software',
-      'Universidade Estadual da Zona Oeste (UEZO) — Ciência da Computação',
-    ],
-    eduNote: '<!-- TODO(dono): adicionar certificações aqui, se desejar exibi-las. -->',
+    historyNote: 'Para o histórico profissional detalhado e certificações, veja o ',
+    historyLink: 'LinkedIn',
+    historyLinkHref: 'https://www.linkedin.com/in/maycon-hudson/',
   },
 }[locale];
 ---
@@ -84,17 +85,15 @@ const copy = {
         {copy.howItems.map((item) => <li>{item}</li>)}
       </ul>
 
-      <h2>{copy.expTitle}</h2>
+      <h2>{copy.coverTitle}</h2>
+      <p>{copy.coverIntro}</p>
       <ul>
-        {copy.expItems.map((item) => <li set:html={item} />)}
+        {copy.coverItems.map((item) => <li set:html={item} />)}
       </ul>
 
-      <h2>{copy.eduTitle}</h2>
-      <ul>
-        {copy.eduItems.map((item) => <li>{item}</li>)}
-      </ul>
-
-      {copy.eduNote && <Fragment set:html={copy.eduNote} />}
+      <p>
+        {copy.historyNote}<a href={copy.historyLinkHref}>{copy.historyLink}</a>.
+      </p>
     </div>
   </section>
 </BaseLayout>
